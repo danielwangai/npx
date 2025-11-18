@@ -4,4 +4,7 @@ use anchor_lang::prelude::*;
 pub enum MarketplaceError {
   #[msg("Fee rate must be between 0 and 100%")]
   InvalidFeeRate,
+
+  #[msg("Invalid price")]
+  InvalidPrice,
 }

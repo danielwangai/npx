@@ -21,4 +21,7 @@ pub mod marketplace {
         instructions::initialize_marketplace::handler(ctx, fee_rate)?;
         Ok(())
     }
+    pub fn list_nft(ctx: Context<ListNft>, price: u64) -> Result<()> {
+        instructions::list_nft::handler(ctx, price)
+    }
 }
