@@ -6,7 +6,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-marketplace = "kKbEK94KZucWExido9XixdCh5xrxAxFM1ee77224u4p"
+nfx = "kKbEK94KZucWExido9XixdCh5xrxAxFM1ee77224u4p"
 
 [registry]
 url = "https://api.apr.dev"

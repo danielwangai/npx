@@ -1,9 +1,9 @@
 use anchor_lang::prelude::*;
 
-use crate::{error::MarketplaceError, Marketplace};
+use crate::{error::NfxError, Marketplace};
 
 pub fn handler(ctx: Context<InitializeMarketplace>, fee_rate: u8) -> Result<()> {
-    require!(fee_rate <= 100, MarketplaceError::InvalidFeeRate);
+    require!(fee_rate <= 100, NfxError::InvalidFeeRate);
     let marketplace = &mut ctx.accounts.marketplace;
     marketplace.admin = ctx.accounts.admin.key();
     marketplace.fee_rate = fee_rate;

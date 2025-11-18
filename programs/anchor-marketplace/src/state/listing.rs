@@ -11,4 +11,5 @@ pub struct Listing {
     pub nft_mint: Pubkey,
     // bump of the listing
     pub bump: u8,
+    pub on_sale: bool,
 }

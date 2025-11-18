@@ -14,7 +14,7 @@ pub use state::*;
 declare_id!("kKbEK94KZucWExido9XixdCh5xrxAxFM1ee77224u4p");
 
 #[program]
-pub mod marketplace {
+pub mod nfx {
     use super::*;
 
     pub fn initialize_marketplace(ctx: Context<InitializeMarketplace>, fee_rate: u8) -> Result<()> {

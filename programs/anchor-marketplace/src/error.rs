@@ -1,7 +1,7 @@
 use anchor_lang::prelude::*;
 
 #[error_code]
-pub enum MarketplaceError {
+pub enum NfxError {
   #[msg("Fee rate must be between 0 and 100%")]
   InvalidFeeRate,
 
@@ -10,4 +10,10 @@ pub enum MarketplaceError {
 
   #[msg("Math overflow")]
   MathOverflow,
+
+  #[msg("Listing not on sale")]
+  ListingNotOnSale,
+
+  #[msg("Unauthorized seller")]
+  UnauthorizedSeller,
 }

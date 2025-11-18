@@ -5,7 +5,7 @@ use anchor_spl::{
     token_interface::{Mint, TokenAccount},
 };
 
-use crate::{Listing, Marketplace};
+use crate::{Listing, Marketplace, error::NfxError};
 
 pub fn handler(ctx: Context<DelistNft>) -> Result<()> {
     ctx.accounts.delist_nft()?;
@@ -49,6 +49,11 @@ pub struct DelistNft<'info> {
 impl<'info> DelistNft<'info> {
     pub fn delist_nft(&mut self) -> Result<()> {
         // TODO: add cancellation fee delisting - to reduce misuse of protocol
+        // must be on sale to mark as not for sale
+        require!(self.listing.on_sale, NfxError::ListingNotOnSale);
+        // valid seller
+        require!(self.seller.key() == self.listing.seller, NfxError::UnauthorizedSeller);
+
         let marketplace = self.marketplace.key();
         let seller = self.seller.key();
         let nft_mint = self.nft_mint.key();

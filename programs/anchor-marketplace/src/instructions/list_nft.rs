@@ -3,7 +3,7 @@ use anchor_spl::{
     associated_token::AssociatedToken, metadata::{MasterEditionAccount, Metadata, MetadataAccount}, token::{Token, TransferChecked, transfer_checked}, token_interface::{Mint, TokenAccount}
 };
 
-use crate::{Listing, Marketplace, error::MarketplaceError};
+use crate::{Listing, Marketplace, error::NfxError};
 
 pub fn handler(ctx: Context<ListNft>, price: u64) -> Result<()> {
     ctx.accounts.list_nft(price, ctx.bumps)?;
@@ -86,12 +86,13 @@ pub struct ListNft<'info> {
 
 impl<'info> ListNft<'info> {
     pub fn list_nft(&mut self, price: u64, bumps: ListNftBumps) -> Result<()> {
-        require!(price > 0, MarketplaceError::InvalidPrice);
+        require!(price > 0, NfxError::InvalidPrice);
 
         self.listing.price = price;
         self.listing.bump = bumps.listing;
         self.listing.seller = self.seller.key();
         self.listing.nft_mint = self.nft_mint.key();
+        self.listing.on_sale = true;
 
         // transfer nft to listing vault
         let cpi_ctx = CpiContext::new(

@@ -8,7 +8,7 @@ use anchor_spl::{
     token_interface::{Mint, TokenAccount},
 };
 
-use crate::{Listing, Marketplace, error::MarketplaceError};
+use crate::{Listing, Marketplace, error::NfxError};
 
 pub fn handler(ctx: Context<BuyNft>) -> Result<()> {
     ctx.accounts.buy_nft()?;
@@ -73,6 +73,10 @@ pub struct BuyNft<'info> {
 
 impl<'info> BuyNft<'info> {
     pub fn buy_nft(&mut self) -> Result<()> {
+        require!(self.listing.on_sale, NfxError::ListingNotOnSale);
+        // valid seller
+        require!(self.seller.key() == self.listing.seller, NfxError::UnauthorizedSeller);
+
         // Step 1: Transfer NFT from vault to buyer's account
         let marketplace = self.marketplace.key();
         let seller = self.seller.key();
@@ -101,13 +105,13 @@ impl<'info> BuyNft<'info> {
         // Step 2: Calculate protocol and seller fees and transfer funds
         let protocol_fee = (self.marketplace.fee_rate as u64)
             .checked_mul(self.listing.price)
-            .ok_or(MarketplaceError::MathOverflow)?
+            .ok_or(NfxError::MathOverflow)?
             .checked_div(100)
-            .ok_or(MarketplaceError::MathOverflow)?;
+            .ok_or(NfxError::MathOverflow)?;
 
         let seller_fee = self.listing.price
             .checked_sub(protocol_fee)
-            .ok_or(MarketplaceError::MathOverflow)?;
+            .ok_or(NfxError::MathOverflow)?;
 
         // Pay fee to protocol treasury
         let transfer_to_protocol_ctx = CpiContext::new(
@@ -129,7 +133,8 @@ impl<'info> BuyNft<'info> {
         );
         transfer(transfer_to_seller_ctx, seller_fee)?;
 
-        // TODO: Step 3: Delete listing
+        // After sale, mark as not on sale
+        self.listing.on_sale = false;
 
         Ok(())
     }
