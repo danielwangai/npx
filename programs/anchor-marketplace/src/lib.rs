@@ -24,4 +24,7 @@ pub mod marketplace {
     pub fn list_nft(ctx: Context<ListNft>, price: u64) -> Result<()> {
         instructions::list_nft::handler(ctx, price)
     }
+    pub fn buy_nft(ctx: Context<BuyNft>) -> Result<()> {
+        instructions::buy_nft::handler(ctx)
+    }
 }

@@ -7,4 +7,7 @@ pub enum MarketplaceError {
 
   #[msg("Invalid price")]
   InvalidPrice,
+
+  #[msg("Math overflow")]
+  MathOverflow,
 }
