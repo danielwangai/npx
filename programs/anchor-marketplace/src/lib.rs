@@ -27,4 +27,7 @@ pub mod nfx {
     pub fn buy_nft(ctx: Context<BuyNft>) -> Result<()> {
         instructions::buy_nft::handler(ctx)
     }
+    pub fn delist_nft(ctx: Context<DelistNft>) -> Result<()> {
+        instructions::delist_nft::handler(ctx)
+    }
 }

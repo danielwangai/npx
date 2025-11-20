@@ -59,7 +59,6 @@ pub struct BuyNft<'info> {
     #[account(
         mut,
         seeds = [b"protocol_treasury", marketplace.key().as_ref()],
-        constraint = protocol_treasury.key() == marketplace.key(),
         bump
     )]
     /// CHECK: This account is used for protocol fees collection
